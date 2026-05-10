@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love You More Vera Nanda Mayriza</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b132b; 
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* --- Efek Zoom Out Love Awal (Kembali Pink) --- */
+        #zoomHeart {
+            position: fixed;
+            z-index: 100;
+            display: none;
+            color: #ff9eaa; 
+            font-size: 10px;
+            animation: heartZoomOut 2s forwards ease-in-out;
+        }
+
+        @keyframes heartZoomOut {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(100); opacity: 0.5; }
+            100% { transform: scale(200); opacity: 0; display: none; }
+        }
+        
+        /* Overlay untuk menutup layar */
+        #transitionOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ff9eaa;
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* --- OVERLAY ANIMASI TEKS 16 DETIK --- */
+/* --- OVERLAY ANIMASI TEKS --- */
+        #textAnimationOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: transparent; /* Diubah agar partikel terlihat */
+            z-index: 90;
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .text-anim-container {
+            position: relative;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .word {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            opacity: 0;
+            white-space: nowrap;
+            /* Animasi ditahan sampai class .start-anim ditambahkan oleh JS */
+            animation: none; 
+        }
+
+        .start-anim .word {
+            animation: textAnimation 16s forwards;
+        }
+
+        .maroon { color: #800000; text-shadow: 0 0 20px rgba(128, 0, 0, 0.5); }
+        .biru-tua { color: #000080; text-shadow: 0 0 20px rgba(0, 0, 128, 0.5); }
+        .pink { color: #FF69B4; text-shadow: 0 0 20px rgba(255, 105, 180, 0.5); }
+
+ /* --- PERBAIKAN ANIMASI TEKS --- */
+        .word {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(2.5rem, 10vw, 5rem); /* Ukuran adaptif agar tidak pecah di HP */
+            font-weight: 900;
+            text-transform: uppercase;
+            opacity: 0;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        /* Kita ubah durasi per kata menjadi 2.7 detik, bukan 16 detik */
+        .start-anim .word {
+            animation: textAppearance 2.7s ease-in-out forwards;
+        }
+
+        .maroon { color: #800000; text-shadow: 0 0 20px rgba(128, 0, 0, 0.5); }
+        .biru-tua { color: #000080; text-shadow: 0 0 20px rgba(0, 0, 128, 0.5); }
+        .pink { color: #FF69B4; text-shadow: 0 0 20px rgba(255, 105, 180, 0.5); }
+
+        @keyframes textAppearance {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); filter: blur(10px); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+            85% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); filter: blur(0); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(1.3); filter: blur(10px); }
+        }
+
+        /* Jadwal muncul tiap kata (selisih 2.7 detik agar tidak tabrakan) */
+        .w1 { animation-delay: 0s !important; }
+        .w2 { animation-delay: 2.7s !important; }
+        .w3 { animation-delay: 5.4s !important; }
+        .w4 { animation-delay: 8.1s !important; }
+        .w5 { animation-delay: 10.8s !important; }
+        .w6 { animation-delay: 13.5s !important; }
+
+        @media (max-width: 600px) {
+            .word { font-size: 3rem; }
+        }
+        /* --- AKHIR PERBAIKAN --- */
+        /* --- AKHIR CSS ANIMASI TEKS --- */
+
+        /* Partikel Putih di BELAKANG teks */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; 
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #endingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0b132b;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            padding: 20px;
+        }
+
+        #endingOverlay h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff9eaa;
+            margin-bottom: 20px;
+        }
+
+        /* --- OVERLAY BARU UNTUK PESAN MAAF --- */
+        #maafOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0b132b;
+            z-index: 60; /* Di atas segalanya */
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            padding: 30px;
+        }
+
+        #maafOverlay h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #ff9eaa;
+            margin-bottom: 15px;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(128, 0, 0, 0.4); 
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 158, 170, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .login-container h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #ff9eaa;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: 2px solid #ff9eaa;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        /* Container Slide (z-index 2 agar di atas partikel) */
+        .slider-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(128, 0, 0, 0.4); 
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 158, 170, 0.3); 
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            height: 85vh;
+            max-height: 700px;
+            display: none; 
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .slides { flex-grow: 1; position: relative; width: 100%; height: 100%; }
+        
+        .slide {
+            position: absolute; width: 100%; height: 100%; padding: 30px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; opacity: 0; 
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+            visibility: hidden;
+        }
+        .slide.active { opacity: 1; transform: scale(1) translateY(0); visibility: visible; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: #ff9eaa; margin-bottom: 15px; }
+        p { font-size: 0.95rem; line-height: 1.5; margin-bottom: 10px; }
+        .highlight { color: #ff9eaa; font-weight: 600; }
+        
+        .photo-container { 
+            width: 100%; 
+            max-width: 200px; 
+            aspect-ratio: 4/6; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            margin-bottom: 15px; 
+            border: 3px solid #ff9eaa; 
+        }
+        .photo-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- FOTO GESER (CAROUSEL) UNTUK MEMORY LANE --- */
+        .memory-carousel {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            overflow-x: auto;
+            padding: 10px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth; /* Untuk efek geser otomatis yang mulus */
+        }
+        
+        /* Sembunyikan scrollbar agar terlihat rapi */
+        .memory-carousel::-webkit-scrollbar {
+            display: none; 
+        }
+        
+        .memory-carousel img {
+            height: 40vh; 
+            max-height: 350px;
+            aspect-ratio: 9/16; 
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #ff9eaa;
+            scroll-snap-align: center;
+            flex-shrink: 0;
+        }
+
+        .controls { display: flex; justify-content: space-between; padding: 15px 30px; background: rgba(0,0,0,0.2); }
+        button { background-color: #ff9eaa; color: #0b132b; border: none; padding: 10px 25px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.3s; margin: 5px; }
+        button:hover { background-color: white; transform: translateY(-3px); }
+        button:disabled { opacity: 0.3; cursor: not-allowed; }
+        
+        .error-msg { color: #ff6b6b; font-size: 0.85rem; display: none; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="transitionOverlay"></div>
+
+    <div id="textAnimationOverlay">
+        <div class="text-anim-container">
+            <div class="word white w1">Happy</div>
+            <div class="word white w2">Birthday</div>
+            <div class="word white w3">Too</div>
+            <div class="word white w4">Vera</div>
+            <div class="word white w5">Nanda</div>
+            <div class="word white w6">Mayriza</div>
+        </div>
+    </div>
+
+    <div id="zoomHeart">❤</div>
+    <canvas id="particleCanvas"></canvas>
+
+    <div id="endingOverlay">
+        <h2>Semoga Bahagia Selamanya</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 20px;">
+
+            <button onclick="showMaaf()" style="background-color: white; color: #ff9eaa;">Maafin aku</button>
+            <audio id="bgMusic" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+<div id="videoOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 200; flex-direction: column; justify-content: center; align-items: center;">
+        <h2 style="font-family: 'Dancing Script', cursive; color: #ff9eaa; margin-bottom: 20px;">Makna Lagu</h2>
+        
+        <video id="maknaVideo" width="90%" style="max-width: 600px; border: 3px solid #ff9eaa; border-radius: 10px;" controls>
+            <source src="video-makna.mp4" type="video/mp4">
+            Video tidak didukung.
+        </video>
+        
+        <button onclick="hideMaknaVideo()" style="margin-top: 25px; background-color: white; color: #0b132b;">Kembali</button>
+    </div>
+
+        </div>
+    </div>
+
+    <div id="maafOverlay">
+        <h2>Maafin Aku Veraa</h2>
+        <p><i>"Di hari yang spesial ini, selain ngucapin selamat ulang tahun, aku juga mau minta maaf buat semua salah dan kurangku..."</i></p>
+        <p style="margin-bottom: 30px;">Aku gatau udah kesekian kalinya bilang maaf berapa kali, tapi aku bener bener mohon ampunan dari kamu yaa veraa, maaf walapun aku udah bohong, aku menyesal walaupun kita balikan juga aku masih punya rasa penyesalan, tapi aku janji hal-hal yang lain bakal aku tepatin janji yaa!, masih inget janji kita pas pacaran, maksudnya janji aku, harus setia, harus samperin kesana, punya badan bagus, bisa ngasi jajan atau perawatan buat kamu, harus di kejar terus lah kalo lagi ada masalah, ini aku tepatin, yaaa walaupum kamu ga minta juga tapi aku udah janji klo ga aku tepatin yang ada ntar aku sendiri yang malah frustasi, udahmah bohong itu, bohong juga yang ini, jadi tenang aja yaaa veraa hal yang lain masih bisa aku perjuangin karna</p><p><i>I will love you for a thousand years</i></p>
+        <p>Seukses Selalu Vera Nanda Mayriza</p>
+    </div>
+
+    <div class="login-container" id="loginBox">
+        <h2>Halo Vera Nanda Mayriza</h2>
+        <p style="font-size: 0.9rem; margin-bottom: 15px;">PWnya tunggu waktu yang pass yak, hhe</p>
+        <input type="password" id="passInput" placeholder="Password...">
+        <p class="error-msg" id="errorTxt">Ngeyel banget </p>
+        <button onclick="handleLogin()">Buka surat </button>
+        <p>jangan coba ngarang pw nya vera🤭</p>
+    </div>
+        
+
+    <div class="slider-container" id="mainApp">
+        <div class="slides">
+            <div class="slide active">
+              <p>11-Mei-2009</p>
+                <div class="photo-container">
+                    <img src="depan1.jpg" alt="Vera">
+                </div>
+                <h1>Happy Birthday<br>Vera Nanda Mayriza</h1>
+                <p>Di hari yang spesial ini, aku ucapin selamat buat ulang tahun yang ke-17 ini, dimana di tahun ini kamu mulai nginjak dewasa dan harus bisa belajar mandiri.</p>
+            </div>
+            
+            <div class="slide">
+                <p>Aku juga mau sedikit ngucapin kalo kehadiran kamu itu sebuah keberuntungan yang ga akan pernah berhenti aku syukurin. aku selalu ngebayangin seberapa beruntungnya aku bisa kenal kamu di antara cewe-cewe lain yang ada di dunia ini. aku merasa jadi orang paling beruntungg bangett, sebenernya kamu tuh bagi aku bukan sekedar orang yang ngedampingin aku sampai saat ini tapi kamu juga udah jadi prioritas satu-satunya di hidup aku, aku udah anggap kamu mahluk ciptaan yang sempurna dan spesial di hidup aku<p><span class="highlight">You are the sun of my life.</span></p> ga ada satupun hall di dunia ini yang bisa di bandingin atau di samain sama kamu, cuma kamu yang ngebuat semuanya kerasa lebih asik, indah, nyaman, veraa walaupun kamu pernah ngehina aku tapi aku ga akan jadiin itu hall buruk bagi aku, tenang aja aku ga akan pernah kecewa sama kamu lagi.</p>
+
+            </div>
+
+            <div class="slide">
+                <p>Dan aku pengen janji satu hall ke kamu <i>"aku bakal tetep setia sama kamu, ga peduli seberapa banyak waktu yang harus aku lalui atau seberapa jauh jalan yang aku tempuh, aku bakal selalu milih buat nunggu kamu, temenin kamu dan aku bakal berusaha sekuat tenaga, sekuat hati, sekuat jiwa aku"</i> 
+                <p><span class="highlight">this world, you are the only person who is most special to my heart.</span></p>(Cuma kamu Vera Nanda Mayriza) Cuma kamu satu-satunya tempat terakhir kalo aku selalu pengen pulang, aku ga akan cape buat ngebuktiin kalo kesetiaan ku cuma buat kamu sepenuhnya, tanpa syarat apapun.</p>
+            </div>
+
+            <div class="slide">
+                <p>Semoga di usia kamu yang baru nyentuh 17 tahun ini, di setiap hari-hari kamu di penuhin dengan hal-hal yang indah dan cerah, dan setiap usaha atau impian kamu di tahun ini bakal di kabulin sama Allah, keep strong berdoa terus yaa, dan aku pengen berusaha jadi orang pertama yang ngucapin selamat ulang tahun bagi kamu, orang pertama yang nyiapin ini di jauh waktu buat kamu, dan jadi orang pertama yang pengen apresiasi prestasi-prestasi kamu di tahun ini dan orang pertama yang bisa bantu kamu di saat kamu lagi banyak masalah. jangan takut minta tolong yaaa, aku gabakal minta feedback dari kamu atau itungan sama kamu aku beneran pure pengen ngasih buat kamu, karna kamu satu satunya orang yang spesial bagi aku.</p>
+            </div>
+
+            <div class="slide">
+<div class="photo-container" style="aspect-ratio: 3/4; max-width: 240px;">
+        <img src="depan.jpg" alt="Vera Slide 5">
+    </div>
+                <p> Sekali lagi aku ucapin, Happy Birthday, my kisah Vera Nanda Mayriza. 
+ Panjang umurnya, dan tetep jadi orang yang baik, kurangin kebiasaan buruk kamu, jangan terlalu maksain diri, banyakin makan yang sehat sehat biar badan kamu kuat, dan jangan terlalu sering makan makananan cepat saji, jaga diri kamu yaa karna dunia ini bakal jadi tempat yang paling indah kalo ada kamu
+<p>Sehat selalu yaa</p></p>
+                <p class="signature" style="font-family: 'Dancing Script'; font-size: 1.5rem; color: #ff9eaa;">arpan</p>
+                <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">Aku mulai nyiapin ini dari: 17 April 2026</p>
+            </div>
+
+            <div class="slide">
+                <h1 style="font-size: 1.9rem;">Kamu spesial</h1>
+                <p>Kamu cantik, Kamu baik, Kamu pinter, Semua itu kamu pantes di sebut Sempurna</p>
+                <div class="memory-carousel" id="autoCarousel">
+                    <img src="memori1.jpg" alt="1"><img src="memori2.jpg" alt="2"><img src="memori3.jpg" alt="3">
+                    <img src="memori4.jpg" alt="4"><img src="memori5.jpg" alt="5"><img src="memori6.jpg" alt="6">
+                    <img src="memori7.jpg" alt="7"><img src="memori8.jpg" alt="8"><img src="memori9.jpg" alt="9">
+                    <img src="memori10.jpg" alt="10">
+                </div>
+            </div>
+
+            <div class="slide">
+              <p><i>Cinta aku abadi selamanya.</i></p>
+                <div class="photo-container" style="aspect-ratio: 3/4; max-width: 400px;">
+                    <img src="along.jpg" alt="Vera 3:4">
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="prevBtn" onclick="moveSlide(-1)" disabled>Kembali</button>
+            <button id="nextBtn" onclick="moveSlide(1)">Lanjut</button>
+        </div>
+    </div>
+
+    <script>
+        const passBenar = "272025";
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        let animationActive = false;
+
+        // Variabel untuk Auto-scroll Carousel
+        let autoScrollInterval;
+        const carousel = document.getElementById('autoCarousel');
+
+        function handleLogin() {
+            const input = document.getElementById('passInput').value;
+            if(input.toLowerCase() === passBenar) {
+                document.getElementById('loginBox').style.opacity = '0';
+                
+                document.getElementById('bgMusic').play().catch(error => {
+                    console.log("Autoplay audio dicegah oleh browser. Pengguna harus klik tombol.");
+                });
+
+                setTimeout(() => {
+                    document.getElementById('loginBox').style.display = 'none';
+                    showZoomHeart();
+                }, 500);
+            } else {
+                document.getElementById('errorTxt').style.display = 'block';
+            }
+        }
+
+        // --- FUNGSI TRANSISI YANG DIPERBARUI ---
+        // --- FUNGSI TRANSISI YANG DIPERBARUI (PARTIKEL MUNCUL BERSAMAAN DENGAN TEKS) ---
+        function showZoomHeart() {
+            const heart = document.getElementById('zoomHeart');
+            const overlay = document.getElementById('transitionOverlay');
+            const textAnimOverlay = document.getElementById('textAnimationOverlay');
+            const canvas = document.getElementById('particleCanvas');
+
+            heart.style.display = 'block';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            
+            setTimeout(() => {
+                overlay.style.display = 'block';
+                setTimeout(() => { overlay.style.opacity = '1'; }, 50);
+            }, 800); 
+
+            // Setelah heart zoom membesar (1.8 detik), tampilkan animasi teks & partikel
+            setTimeout(() => {
+                heart.style.display = 'none';
+                
+                // 1. Tampilkan pembungkus animasi teks
+                textAnimOverlay.style.display = 'block';
+                
+                // 2. MULAI PARTIKEL SEKARANG (Berada di belakang teks karena z-index canvas 1)
+                startParticles(); 
+                canvas.style.opacity = '1';
+
+                // 3. PUDARKAN overlay pink agar partikel langsung terlihat
+                overlay.style.opacity = '0';
+
+                setTimeout(() => { 
+                    textAnimOverlay.style.opacity = '1'; 
+                    // Tambahkan class start-anim untuk memicu CSS Keyframes
+                    textAnimOverlay.classList.add('start-anim');
+                    
+                    // Bersihkan overlay pink dari layar setelah memudar
+                    setTimeout(() => { overlay.style.display = 'none'; }, 1000);
+                }, 50);
+
+                // Tunggu 16.5 detik sampai animasi teks selesai sepenuhnya
+                setTimeout(() => {
+                    // Fade out overlay teks saja (partikel tetap jalan di background)
+                    textAnimOverlay.style.opacity = '0';
+                    
+                    setTimeout(() => { 
+                        textAnimOverlay.style.display = 'none'; 
+                        
+                        // Tampilkan aplikasi utama (Slider Surat)
+                        document.getElementById('mainApp').style.display = 'flex';
+                    }, 1000); // Tunggu efek fade out 1 detik
+
+                }, 16500); // 16.5 Detik delay
+
+            }, 1800);
+        }
+
+        // --- SISTEM PARTIKEL (Balon & Love Putih) ---
+        function startParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particlesArray = [];
+            // Membuat 30 love putih dan 20 balon
+            for (let i = 0; i < 30; i++) {
+                particlesArray.push(new Particle('love'));
+            }
+            for (let i = 0; i < 20; i++) {
+                particlesArray.push(new Particle('balloon'));
+            }
+            if(!animationActive) {
+                animationActive = true;
+                animate();
+            }
+        }
+
+        class Particle {
+            constructor(type) { 
+                this.type = type;
+                this.reset(); 
+                
+                // Warna balon pastel (Light Luxury)
+                const balloonColors = ['#ff9eaa', '#ffb3c1', '#ffd6a5', '#fdffb6', '#caffbf', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff'];
+                this.color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 50;
+                this.size = this.type === 'love' ? (Math.random() * 8 + 4) : (Math.random() * 15 + 10);
+                this.speedY = Math.random() * 1.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5; // Efek goyang sedikit
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < -50) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.translate(this.x, this.y);
+                
+                if(this.type === 'love') {
+                    // Gambar Love Putih
+                    ctx.scale(this.size / 10, this.size / 10);
+                    ctx.fillStyle = '#ffffff'; 
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-10, -10, -20, 10, 0, 25);
+                    ctx.bezierCurveTo(20, 10, 10, -10, 0, 0);
+                    ctx.fill();
+                } else {
+                    // Gambar Balon
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    // Badan balon (oval)
+                    ctx.ellipse(0, 0, this.size, this.size * 1.3, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Simpul balon bawah
+                    ctx.beginPath();
+                    ctx.moveTo(0, this.size * 1.3);
+                    ctx.lineTo(-this.size * 0.3, this.size * 1.5);
+                    ctx.lineTo(this.size * 0.3, this.size * 1.5);
+                    ctx.fill();
+                    // Tali balon
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(0, this.size * 1.5);
+                    ctx.lineTo(0, this.size * 3);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        function moveSlide(n) {
+            if (currentSlide === slides.length - 1 && n === 1) {
+                showEnding();
+                return;
+            }
+            slides[currentSlide].classList.remove('active');
+            currentSlide += n;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').innerText = currentSlide === slides.length - 1 ? "Selesai" : "Lanjut";
+
+            // --- Logika untuk memulai/menghentikan Auto-scroll Carousel ---
+            if(currentSlide === 5) { // Slide index 5 adalah Memory Lane
+                startAutoScroll();
+            } else {
+                stopAutoScroll();
+            }
+        }
+
+        // --- Fungsi Auto-Scroll Carousel ---
+        function startAutoScroll() {
+            if(autoScrollInterval) clearInterval(autoScrollInterval);
+            autoScrollInterval = setInterval(() => {
+                if (carousel.scrollLeft >= (carousel.scrollWidth - carousel.clientWidth - 5)) {
+                    // Jika sudah sampai ujung, kembali ke awal
+                    carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    // Geser pelan-pelan ke kanan
+                    carousel.scrollBy({ left: 150, behavior: 'smooth' });
+                }
+            }, 2500); // Geser setiap 2.5 detik
+        }
+
+        function stopAutoScroll() {
+            if(autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+            }
+        }
+
+        // Hentikan scroll otomatis jika pengguna menggeser manual (opsional, agar tidak berebut kontrol)
+        carousel.addEventListener('touchstart', stopAutoScroll);
+        carousel.addEventListener('mousedown', stopAutoScroll);
+
+        function showEnding() {
+            const ending = document.getElementById('endingOverlay');
+            ending.style.display = 'flex';
+            setTimeout(() => { ending.style.opacity = '1'; }, 100);
+        }
+
+        function showMaaf() {
+            const ending = document.getElementById('endingOverlay');
+            const maaf = document.getElementById('maafOverlay');
+            
+            ending.style.opacity = '0';
+            setTimeout(() => {
+                ending.style.display = 'none';
+                maaf.style.display = 'flex';
+                setTimeout(() => { maaf.style.opacity = '1'; }, 100);
+            }, 1000);
+        }
+
+        function restartApp() {
+            const ending = document.getElementById('endingOverlay');
+            ending.style.opacity = '0';
+            setTimeout(() => {
+                ending.style.display = 'none';
+                resetSlides();
+            }, 1000);
+        }
+
+        function restartFromMaaf() {
+            const maaf = document.getElementById('maafOverlay');
+            maaf.style.opacity = '0';
+            setTimeout(() => {
+                maaf.style.display = 'none';
+                resetSlides();
+            }, 1000);
+        }
+
+        function resetSlides() {
+            currentSlide = 0;
+            slides.forEach(s => s.classList.remove('active'));
+            slides[0].classList.add('active');
+            document.getElementById('prevBtn').disabled = true;
+            document.getElementById('nextBtn').innerText = "Lanjut";
+            carousel.scrollTo({ left: 0 }); // Reset posisi carousel memori
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
